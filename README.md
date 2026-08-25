@@ -1,9 +1,11 @@
+
+
 ## watermark_disabler
 Disabling "Activate Windows" watermark made simple, the code in this repository is a PoC, and has not been tested above Windows 10 1803.
 
 ## how does this work?
 The function responsible for drawing whole desktop including the watermark is xxxDesktopPaintCallback located in win32kfull.sys.
-Both of the approaches used by this project were found while analyzing functions further down in the callstack.
+The approach currently implemented by this project was found while analyzing functions further down in the callstack.
 
 ### approach #1
 As you can see from the snippets below, forcing gpsi->unk874h to be zero the checks will fail and watermark won't be drawn.
